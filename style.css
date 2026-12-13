@@ -277,15 +277,21 @@ p {
   aspect-ratio: 4 / 4.5;
   place-items: center;
   border-radius: 48% 48% 24px 24px;
-  background:
-    radial-gradient(ellipse at 50% 77%, #f6f1e7 0 24%, transparent 24.5%),
-    radial-gradient(ellipse at 52% 82%, #78927b 0 42%, transparent 42.5%),
-    linear-gradient(155deg, #dce8df 0%, #eef0e7 45%, #e6d9cd 100%);
   box-shadow: var(--shadow);
+}
+
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
 }
 
 .hero-image::before {
   position: absolute;
+  z-index: 1;
   top: 18%;
   left: 18%;
   width: 64%;
@@ -293,14 +299,6 @@ p {
   border: 1px solid rgba(255,255,255,.55);
   border-radius: 50%;
   content: "";
-}
-
-.hero-cat {
-  position: relative;
-  z-index: 1;
-  margin-top: 24px;
-  font-size: clamp(8rem, 19vw, 12.5rem);
-  filter: drop-shadow(0 15px 16px rgba(65, 67, 55, .15));
 }
 
 .floating-card {
@@ -380,14 +378,18 @@ p {
     linear-gradient(145deg, #f1e8dc, #e6eee6);
 }
 
-.about-art-cat {
-  margin-top: 30px;
-  font-size: 10rem;
-  filter: drop-shadow(0 12px 12px rgba(65, 67, 55, .12));
+.about-art-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
 }
 
 .about-stamp {
   position: absolute;
+  z-index: 1;
   top: 28px;
   right: 26px;
   display: grid;
@@ -396,6 +398,7 @@ p {
   place-items: center;
   border: 1px solid rgba(82, 123, 104, .28);
   border-radius: 50%;
+  background: rgba(255, 254, 250, .82);
   color: var(--green-dark);
   font-family: var(--serif);
   font-size: .84rem;
@@ -599,57 +602,21 @@ p {
 
 .project-visual {
   position: relative;
-  display: grid;
   min-height: 245px;
-  place-items: center;
   overflow: hidden;
 }
 
-.project-visual::before,
-.project-visual::after {
+.project-photo {
   position: absolute;
-  border-radius: 50%;
-  content: "";
-}
-
-.project-visual::before {
-  top: 18px;
-  right: 22px;
-  width: 110px;
-  height: 110px;
-  background: rgba(255,255,255,.24);
-}
-
-.project-visual::after {
-  bottom: -62px;
-  left: -20px;
-  width: 230px;
-  height: 150px;
-  background: rgba(255,255,255,.28);
-}
-
-.visual-brush {
-  background: linear-gradient(145deg, #d9e7df, #a9c1ae);
-}
-
-.visual-bath {
-  background: linear-gradient(145deg, #e8ddd2, #c8d8d1);
-}
-
-.visual-trim {
-  background: linear-gradient(145deg, #e6e8d8, #d3bca9);
-}
-
-.visual-cat {
-  position: relative;
-  z-index: 1;
-  font-size: 7.5rem;
-  filter: drop-shadow(0 12px 12px rgba(53, 67, 57, .16));
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   transition: transform .3s ease;
 }
 
-.project-card:hover .visual-cat {
-  transform: translateY(-5px) scale(1.04);
+.project-card:hover .project-photo {
+  transform: scale(1.04);
 }
 
 .visual-label {
@@ -1018,10 +985,6 @@ p {
 
   .about-art {
     min-height: 310px;
-  }
-
-  .about-art-cat {
-    font-size: 8rem;
   }
 
   .credential-list {
